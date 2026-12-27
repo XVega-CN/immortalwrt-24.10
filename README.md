@@ -6,6 +6,8 @@
 
 默认登录地址：http://192.168.2.1 或 http://immortalwrt.lan  用户名：root  密码：无
 
+红米 AX6000 512ROM 用户可选用[精简配置与 Tailscale 构建说明](profiles/ax6000-512rom/README.md)。网络预设需单独启用，不改变普通构建的默认地址。
+
 ## 发展
 要构建您自己的固件，您需要 GNU/Linux、BSD 或 macOS 系统（需要区分大小写的文件系统）。由于 Cygwin 不支持区分大小写的文件系统，因此不支持。
 
@@ -46,7 +48,7 @@
     有关更多详细信息，请参阅构建系统设置文档。
 
   ### 快速入门
-  1. 运行 `git clone https://github.com/dailook/immortalwrt-24.10` 以克隆源代码。
+  1. 运行 `git clone -b openwrt-24.10 https://github.com/XVega-CN/immortalwrt-24.10.git` 以克隆源代码。
   2. 运行 `cd immortalwrt-24.10` 进入源目录。
   3. 运行 `./scripts/feeds update -a` 以获取 feeds.conf / feeds.conf.default 中定义的所有最新包定义
   4. 运行 `./scripts/feeds install -a` 安装所有获取的软件包的符号链接至 package/feeds/

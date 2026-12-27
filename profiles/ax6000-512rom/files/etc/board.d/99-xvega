@@ -1,0 +1,18 @@
+#!/bin/sh
+
+. /lib/functions/uci-defaults.sh
+
+[ "$(board_name)" = "xiaomi,redmi-router-ax6000-512rom" ] || exit 0
+
+board_config_update
+ucidef_set_interface lan ipaddr '10.0.1.1'
+ucidef_set_country 'CN'
+ucidef_set_wireless all 'XVega' 'psk2'
+
+# Keep both radios off until the owner supplies a key locally.
+json_select_object wlan
+	json_select_object defaults
+		json_add_boolean disabled 1
+	json_select ..
+json_select ..
+board_config_flush
